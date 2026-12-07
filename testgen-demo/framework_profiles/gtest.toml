@@ -1,0 +1,10 @@
+name = "GoogleTest"
+template = "templates/gtest/basic_test.cpp.tpl"
+include_dir = "frameworks/gtest/include"
+library_dir = "frameworks/gtest/lib"
+extension = ".cpp"
+
+[assertions]
+equal = "EXPECT_EQ($expected, ($actual));"
+true = "EXPECT_TRUE(($actual));"
+false = "EXPECT_FALSE(($actual));"

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/config/api_keys.local.env
+/generated/
+/frameworks/gtest/include/*
+!/frameworks/gtest/include/.gitkeep
+/frameworks/gtest/lib/*
+!/frameworks/gtest/lib/.gitkeep

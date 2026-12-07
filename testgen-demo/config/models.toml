@@ -1,0 +1,25 @@
+[service]
+base_url = "https://api.deepseek.com"
+model = "deepseek-flash"
+require_api_key = true
+json_mode = true
+max_tokens = 8192
+timeout_seconds = 180
+
+# Each role can override model, max_tokens and timeout_seconds.
+# Relative prompt paths are resolved from this TOML file.
+[roles.analysis]
+key_var = "DEEPSEEK_ANALYSIS_API_KEY"
+prompt_file = "../prompts/analysis.md"
+
+[roles.oracle]
+key_var = "DEEPSEEK_ORACLE_API_KEY"
+prompt_file = "../prompts/oracle.md"
+
+[roles.generate]
+key_var = "DEEPSEEK_GENERATE_API_KEY"
+prompt_file = "../prompts/generate.md"
+
+[roles.review]
+key_var = "DEEPSEEK_REVIEW_API_KEY"
+prompt_file = "../prompts/review.md"
