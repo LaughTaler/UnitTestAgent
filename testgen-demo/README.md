@@ -16,23 +16,46 @@ Set-Location 'D:\graduate\Code\testgen-demo'
 python -m testgen generate --help
 ```
 
-下面以 NASA cFS Limit Checker 为例。把路径改成实际下载位置，并让需求和源码来自同一版本。
+下面以 NASA cFS Limit Checker 为例。把 `nasa/LC` 克隆到 Demo 目录之外，直接使用该仓库里的需求 CSV 和源码。第一轮记录提交号，之后比较提示词时使用同一个提交。
+
+```powershell
+New-Item -ItemType Directory -Force 'D:\graduate\datasets\NASA' | Out-Null
+git clone --branch main https://github.com/nasa/LC.git 'D:\graduate\datasets\NASA\LC'
+git -C 'D:\graduate\datasets\NASA\LC' rev-parse HEAD
+```
+
+在 Demo 根目录执行以下命令。`--out` 可为每次实验选择不同目录，便于对照结果。
 
 ```powershell
 python -m testgen generate `
-  --requirements 'D:\graduate\Code\LC\docs\lc_FunctionalRequirements.csv' `
-  --source 'D:\graduate\Code\LC' `
+  --requirements 'D:\graduate\datasets\NASA\LC\docs\lc_FunctionalRequirements.csv' `
+  --source 'D:\graduate\datasets\NASA\LC' `
   --target LC_SignedCompare `
   --requirement-id LC2003.1 `
-  --out .\generated `
+  --out 'D:\graduate\Code\testgen-demo\generated\lc-baseline' `
   --trace
 ```
 
 - `--target` 可以是函数名或模块源文件的相对路径。省略时，分析角色会从筛选后的源码中选择一个目标，输出文件名反映实际选择。第一次实验建议显式指定。
 - `--requirement-id` 可重复传入。需求文件支持 UTF-8 CSV、Markdown、TXT。大文档可以按编号缩小范围。
 - 如果关键的定义没有出现在自动选取的片段中，用 `--context` 追加相对于项目根目录的头文件、源码或构建文件路径。源码定位使用文件名、函数名和直接包含关系。复杂宏、生成头文件和跨模块调用可能需要手动补充上下文。常见的上游单元测试目录会从输入中排除。
-- `--trace` 额外输出 `*_plan.json`，记录分析、预期、生成内容和审查结果，便于把出错的用例追溯到对应角色。不要将包含项目内容的记录当作公开日志。
+- `--trace` 逐阶段写入 `trace/run-*/attempt-*/`，并保留任务返回后的 `*_plan.json` 汇总。终端会打印本次阶段记录的路径。
 - CLI 返回 `0` 表示已生成经模型审查的测试文件，`2` 表示输入、配置、模型服务或响应格式错误，`3` 表示没有可接受的用例。审查可以触发一次返修。如果只支持部分场景，CLI 输出这部分测试以及遗漏原因。返修后仍未通过的任务不写入新测试文件。后续成功执行同一目标时会更新同名文件。
+
+## 检查 LC 首轮结果
+
+`trace/run-*/00_inputs.json` 列出本轮提供的需求、源码片段、框架和角色提示词。`attempt-01` 保存首轮的模型输出。发生返修时，从被重新调用的阶段开始将新输出保存到 `attempt-02`。每个已收到的 JSON 响应会立即写盘，便于定位后续调用或结构校验失败。
+
+| 文件 | 优先检查的内容 |
+| --- | --- |
+| `01_analysis.json` | 目标函数、比较运算符、输入小于／等于／大于比较值等场景，以及如何准备配置表 |
+| `02_oracle.json` | 每个场景的期望是否有需求依据，例如输入相等时 `>=` 为真而 `>` 为假 |
+| `03_generate.json` 与 `03_candidate.cpp` | 草稿是否设置了真实函数使用的运算符，调用了实际的 `LC_SignedCompare()` 并检查返回值 |
+| `04_review.json` | 审查是否识别遗漏、错误断言、无依据场景，以及应从哪里返修 |
+
+生成结束后，可以再对照同一提交的 `unit-test/` 目录。核对用例是否覆盖同一行为，是否有合理的新增场景。需要确认能否编译、链接、运行时，再单独准备 cFS 依赖和 GoogleTest 测试目标，链接 LC 的实际实现。CLI 退出码 `0` 表示文件已生成并通过模型审查。
+
+优化时固定需求、源码提交、模型、框架和被测目标，每次调整一个角色的提示词并使用新的 `--out`，对照相应阶段文件。调试记录包含所提供的需求和源码片段，适合保存在本地实验目录。
 
 ## 单独调整智能体
 
@@ -59,3 +82,18 @@ timeout_seconds = 240
 GoogleTest 的完整头文件目录和匹配工具链的库可以分别放到 `frameworks/gtest/include` 和 `frameworks/gtest/lib`。当前目录只预留位置，生成文件无需安装 GoogleTest。以后构建测试时，由编译配置查找这些头文件和库，并链接被测函数的实际实现。
 
 `config/models.toml` 管理模型地址、名称、角色和可选鉴权。当前使用 DeepSeek API，请求只包含本地筛选出的任务上下文，智能体没有联网工具。完全断网时，改用符合部署条件的本机服务地址并指定本地模型。内网服务适用于允许访问内网的环境。服务兼容 Chat Completions 时可直接更换配置，若不支持响应格式参数可设 `json_mode = false`，输出仍需是 JSON。更换 API 协议时，在 `testgen/models.py` 实现对应调用即可。
+
+## 接入本地 MCP 工具
+
+用 `mcp list` 查看服务公开的工具及参数格式，用 `mcp call` 调用指定工具。以下命令调用自带的模拟服务，直接在 Demo 目录运行，无需 API Key。
+
+```powershell
+python -m testgen mcp list --server demo
+python -m testgen mcp call --server demo --tool simulator_status
+```
+
+工具参数可以通过 `--arguments` 传入一个 JSON 对象，也可以通过 `--arguments-file` 指向 UTF-8 JSON 文件。CLI 在标准输出保留服务返回的 `content`、`structuredContent` 和 `isError` 等字段。退出码 `0` 表示成功，`2` 表示配置、连接或协议错误，`3` 表示服务以 `isError: true` 报告工具执行失败。示例服务返回模拟状态，真实 IDE 和模拟机需要各自提供 MCP 服务。
+
+在 `config/mcp.toml` 增加 `[servers.ide]` 或 `[servers.simulator]`，填写 `command` 和可选的 `args`、`cwd`、`timeout_seconds`。`cwd` 相对于配置文件目录，含目录的 `command` 路径相对于 `cwd`，裸命令名通过系统 `PATH` 查找。工具服务还需要读取某个环境变量时，可以把变量名加入 `inherit_env`。也可以用 `--config` 指定另一份 TOML。
+
+客户端支持本地 `stdio`，实现 MCP 初始化、工具发现和调用。每条 CLI 命令建立一个会话。需要在同一会话内打开工程、编译和运行时，可以在项目代码中复用同一个 `StdioMcpClient` 异步上下文，依次调用 `list_tools()` 或 `call_tool()`。现阶段 MCP 由这两个入口显式调用，四角色 `generate` 流程仍由 Python 调度。

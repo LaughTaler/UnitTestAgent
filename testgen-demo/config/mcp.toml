@@ -1,0 +1,14 @@
+# Local MCP stdio servers. Relative cwd paths are based on this file.
+[servers.demo]
+command = "python"
+args = ["-u", "examples/mcp_simulator_server.py"]
+cwd = ".."
+timeout_seconds = 10
+
+# Register your IDE or simulator MCP executable when it is available.
+# [servers.ide]
+# command = 'C:\path\to\ide-mcp.exe'
+# args = []
+# cwd = 'C:\path\to\test-project'
+# timeout_seconds = 180
+# inherit_env = ["IDE_LICENSE_PATH"]

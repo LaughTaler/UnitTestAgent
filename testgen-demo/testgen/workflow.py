@@ -57,7 +57,7 @@ def by_id(items, stage):
     return result
 
 
-def run_workflow(client, source, requirements, framework, progress, role_prompts):
+def run_workflow(client, source, requirements, framework, progress, role_prompts, save_stage=None):
     refs = {row["ref"]: row for row in requirements}
     inputs = {"requirements": requirements, "source": source}
     trace = {"format_version": 1, "source_files": [item["path"] for item in source["files"]], "attempts": []}
@@ -66,14 +66,17 @@ def run_workflow(client, source, requirements, framework, progress, role_prompts
     next_stage = 0
     feedback = []
 
-    def ask(role, context):
+    def ask(attempt_number, role, context):
         progress(role)
         instruction = f"{RULES}\n\n{role_prompts[role]}\n{RESPONSE_FORMATS[role]}"
-        return client.complete(role, instruction, context)
+        response = client.complete(role, instruction, context)
+        if save_stage is not None:
+            save_stage(attempt_number, role, response)
+        return response
 
-    for attempt in range(2):
+    for attempt in (1, 2):
         if next_stage <= 0:
-            analysis = ask("analysis", {**inputs, "review_feedback": feedback})
+            analysis = ask(attempt, "analysis", {**inputs, "review_feedback": feedback})
             target = field(analysis, "analysis", "target")
             require(len(target) <= 160 and not any(char.isspace() for char in target), "analysis", "目标函数名称无效。")
             requested = source["requested_target"]
@@ -90,7 +93,7 @@ def run_workflow(client, source, requirements, framework, progress, role_prompts
             words(analysis, "analysis", "notes")
 
         if next_stage <= 1:
-            oracle = ask("oracle", {**inputs, "analysis": analysis, "review_feedback": feedback})
+            oracle = ask(attempt, "oracle", {**inputs, "analysis": analysis, "review_feedback": feedback})
             expectations = by_id(array(oracle, "oracle", "expectations"), "oracle")
             require(expectations.keys() == scenarios.keys(), "oracle", "预期结果应逐一对应分析阶段的场景。")
             plan = {}
@@ -114,7 +117,7 @@ def run_workflow(client, source, requirements, framework, progress, role_prompts
         if not plan:
             return Result(target, None, trace, [*notes, "没有需求依据明确且可实现的场景。"])
 
-        draft = ask("generate", {
+        draft = ask(attempt, "generate", {
             "source": source, "target": target, "plan": plan, "framework": framework.rules(), "review_feedback": feedback,
         })
         record["draft"] = draft
@@ -123,8 +126,10 @@ def run_workflow(client, source, requirements, framework, progress, role_prompts
         if not draft["cases"]:
             return Result(target, None, trace, [*notes, "没有可生成的测试用例。"])
         code = framework.render(draft, plan)
+        if save_stage is not None:
+            save_stage(attempt, "candidate", code)
 
-        review = ask("review", {
+        review = ask(attempt, "review", {
             **inputs, "target": target, "plan": plan, "draft": draft, "test_code": code, "framework": framework.rules(),
         })
         record["review"] = review
@@ -135,7 +140,7 @@ def run_workflow(client, source, requirements, framework, progress, role_prompts
 
         revise_stage = review.get("revise_stage")
         require(review.get("status") == "revise" and revise_stage in stages and bool(issues), "review", "返修意见缺少阶段或原因。")
-        if attempt == 0:
+        if attempt == 1:
             progress(f"revision:{revise_stage}")
             next_stage = stages.index(revise_stage)
             feedback = issues
