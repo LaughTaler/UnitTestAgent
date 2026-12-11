@@ -1,0 +1,212 @@
+{
+  "target": "LC_SignedCompare",
+  "source_paths": [
+    "fsw/src/lc_watch.c",
+    "fsw/src/lc_watch.h"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Equal operator returns true for equal signed values",
+      "setup": "Set LC_OperData.WDTPtr to a WDT fixture with entry[0].OperatorID = LC_OPER_EQ. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control the global LC_OperData.WDTPtr state only; no event is expected on this path.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Equal operator returns false for unequal signed values",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_EQ. Use WPValue = 42 and CompareValue = 43.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 43);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Not-equal operator returns true for unequal signed values",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_NE. Use WPValue = 42 and CompareValue = 43.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 43);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Not-equal operator returns false for equal signed values",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_NE. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Greater-than operator returns true when WPValue is greater",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GT. Use WPValue = 43 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 43, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Greater-than operator returns false when values are equal",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GT. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Less-than operator returns true when WPValue is less",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LT. Use WPValue = 41 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 41, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Less-than operator returns false when values are equal",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LT. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Greater-than-or-equal operator returns true when WPValue is greater",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GE. Use WPValue = 43 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 43, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Greater-than-or-equal operator returns true when values are equal",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GE. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Greater-than-or-equal operator returns false when WPValue is less",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GE. Use WPValue = 41 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 41, 42);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Less-than-or-equal operator returns true when WPValue is less",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LE. Use WPValue = 41 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 41, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Less-than-or-equal operator returns true when values are equal",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LE. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Less-than-or-equal operator returns false when WPValue is greater",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LE. Use WPValue = 43 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 43, 42);",
+      "observe": "Result equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Greater-than handles signed INT32_MAX versus INT32_MIN boundary",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_GT. Use WPValue = INT32_MAX and CompareValue = INT32_MIN.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, INT32_MAX, INT32_MIN);",
+      "observe": "Result equals LC_WATCH_TRUE, confirming signed rather than unsigned ordering at the int32 extremes.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Less-than handles signed INT32_MIN versus INT32_MAX boundary",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID = LC_OPER_LT. Use WPValue = INT32_MIN and CompareValue = INT32_MAX.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, INT32_MIN, INT32_MAX);",
+      "observe": "Result equals LC_WATCH_TRUE, confirming signed rather than unsigned ordering at the int32 extremes.",
+      "dependency_control": "Control LC_OperData.WDTPtr entry[0].OperatorID; no event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Unsupported operator returns watch error and reports invalid operator",
+      "setup": "Set LC_OperData.WDTPtr entry[0].OperatorID to an OperatorID value that does not match LC_OPER_LE, LC_OPER_LT, LC_OPER_EQ, LC_OPER_NE, LC_OPER_GT, or LC_OPER_GE. Use LC_OPER_CUSTOM if it is distinct from the six comparison cases, otherwise another deliberately unsupported value available to the test. Use WPValue = 42 and CompareValue = 42.",
+      "invocation": "Call uint8 Result = LC_SignedCompare(0, 42, 42);",
+      "observe": "Result equals LC_WATCH_ERROR. If the CFE EVS dependency is observable, CFE_EVS_SendEvent is called with LC_WP_OPERID_ERR_EID, CFE_EVS_EventType_ERROR, and the WatchIndex plus invalid OperatorID.",
+      "dependency_control": "CFE_EVS_SendEvent is an external dependency; use any existing CFE EVS recording/stub facility available in the project test environment. Without such a facility, only the return value can be verified and the event side effect is a stated limitation.",
+      "requirement_refs": []
+    },
+    {
+      "id": "S18",
+      "title": "Selected WatchIndex state controls which WDT operator is applied on each call",
+      "setup": "Set LC_OperData.WDTPtr to a fixture with at least two entries. Set entry[0].OperatorID = LC_OPER_EQ and entry[1].OperatorID = LC_OPER_GT.",
+      "invocation": "Call LC_SignedCompare(0, 5, 5), then LC_SignedCompare(1, 5, 5). Then change entry[0].OperatorID to LC_OPER_NE and call LC_SignedCompare(0, 5, 5) again.",
+      "observe": "First result equals LC_WATCH_TRUE; second result equals LC_WATCH_FALSE; third result equals LC_WATCH_FALSE, showing the selected WDT entry and current OperatorID are read for each call.",
+      "dependency_control": "Mutate LC_OperData.WDTPtr entries between calls; no event is expected for these valid operators.",
+      "requirement_refs": [
+        "R19"
+      ]
+    }
+  ],
+  "notes": [
+    "LC_SignedCompare is present at fsw/src/lc_watch.c lines 586-635 and is declared publicly in fsw/src/lc_watch.h lines 195.",
+    "The exact numeric values of LC_OPER_* and LC_WATCH_* constants are not supplied in the excerpts; tests should use the symbolic constants rather than hard-coded numeric values.",
+    "LC_SignedCompare does not validate WatchIndex before indexing LC_OperData.WDTPtr; all scenarios use a valid, in-range fixture index. Out-of-range WatchIndex is unsafe/undefined and is not treated as a supported test scenario.",
+    "The default switch path is reachable by placing an unsupported OperatorID in the WDT entry, but verification of CFE_EVS_SendEvent requires existing CFE EVS test control/observation. If that is unavailable, event verification is unsupported from the supplied evidence.",
+    "R19 comparison values map to the switch cases as follows: '=' to LC_OPER_EQ, '!=' to LC_OPER_NE, '>' to LC_OPER_GT, '>=' to LC_OPER_GE, '<' to LC_OPER_LT, and '<=' to LC_OPER_LE."
+  ]
+}

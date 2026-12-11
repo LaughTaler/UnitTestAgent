@@ -1,0 +1,335 @@
+{
+  "headers": [
+    {
+      "name": "lc_app.h",
+      "extern_c": true
+    },
+    {
+      "name": "lc_watch.h",
+      "extern_c": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "S1",
+      "suite": "LcSignedCompareTest",
+      "name": "EqEqualTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_EQ;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "suite": "LcSignedCompareTest",
+      "name": "EqUnequalFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_EQ;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 43);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "suite": "LcSignedCompareTest",
+      "name": "NeUnequalTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_NE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 43);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "suite": "LcSignedCompareTest",
+      "name": "NeEqualFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_NE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "suite": "LcSignedCompareTest",
+      "name": "GtGreaterTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 43, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "suite": "LcSignedCompareTest",
+      "name": "GtEqualFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "suite": "LcSignedCompareTest",
+      "name": "LtLessTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 41, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "suite": "LcSignedCompareTest",
+      "name": "LtEqualFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "suite": "LcSignedCompareTest",
+      "name": "GeGreaterTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 43, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "suite": "LcSignedCompareTest",
+      "name": "GeEqualTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "suite": "LcSignedCompareTest",
+      "name": "GeLessFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 41, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "suite": "LcSignedCompareTest",
+      "name": "LeLessTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 41, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "suite": "LcSignedCompareTest",
+      "name": "LeEqualTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 42, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "suite": "LcSignedCompareTest",
+      "name": "LeGreaterFalse",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LE;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, 43, 42);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_FALSE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "suite": "LcSignedCompareTest",
+      "name": "GtExtremesTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_GT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, INT32_MAX, INT32_MIN);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "suite": "LcSignedCompareTest",
+      "name": "LtExtremesTrue",
+      "setup": [
+        "LC_WDTEntry_t WdtEntry[1] = {};",
+        "LC_OperData.WDTPtr = WdtEntry;",
+        "LC_OperData.WDTPtr[0].OperatorID = LC_OPER_LT;"
+      ],
+      "exercise": [
+        "const uint8 Result = LC_SignedCompare(0, INT32_MIN, INT32_MAX);"
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "expected": "LC_WATCH_TRUE",
+          "actual": "Result"
+        }
+      ]
+    }
+  ],
+  "blocked": []
+}

@@ -1,0 +1,164 @@
+{
+  "expectations": [
+    {
+      "id": "S1",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_TRUE: the '=' comparison is satisfied for equal signed operands.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '=' comparison value. Equal operands satisfy equality, so the evaluation result must represent true."
+    },
+    {
+      "id": "S2",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 43) returns LC_WATCH_FALSE: the '=' comparison is not satisfied for unequal signed operands.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '=' comparison value. Unequal operands do not satisfy equality, so the evaluation result must represent false."
+    },
+    {
+      "id": "S3",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 43) returns LC_WATCH_TRUE: the '!=' comparison is satisfied for unequal signed operands.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '!=' comparison value. Unequal operands satisfy inequality, so the evaluation result must represent true."
+    },
+    {
+      "id": "S4",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_FALSE: the '!=' comparison is not satisfied for equal signed operands.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '!=' comparison value. Equal operands do not satisfy inequality, so the evaluation result must represent false."
+    },
+    {
+      "id": "S5",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 43, 42) returns LC_WATCH_TRUE: the '>' comparison is satisfied because 43 is greater than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>' comparison value. The left operand is mathematically greater than the right operand, so the evaluation result must represent true."
+    },
+    {
+      "id": "S6",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_FALSE: the '>' comparison is not satisfied because 42 is not greater than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>' comparison value. Equal operands do not satisfy strict greater-than, so the evaluation result must represent false."
+    },
+    {
+      "id": "S7",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 41, 42) returns LC_WATCH_TRUE: the '<' comparison is satisfied because 41 is less than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<' comparison value. The left operand is mathematically less than the right operand, so the evaluation result must represent true."
+    },
+    {
+      "id": "S8",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_FALSE: the '<' comparison is not satisfied because 42 is not less than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<' comparison value. Equal operands do not satisfy strict less-than, so the evaluation result must represent false."
+    },
+    {
+      "id": "S9",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 43, 42) returns LC_WATCH_TRUE: the '>=' comparison is satisfied because 43 is greater than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>=' comparison value. A greater left operand satisfies greater-than-or-equal, so the evaluation result must represent true."
+    },
+    {
+      "id": "S10",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_TRUE: the '>=' comparison is satisfied because the operands are equal.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>=' comparison value. Equal operands satisfy greater-than-or-equal, so the evaluation result must represent true."
+    },
+    {
+      "id": "S11",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 41, 42) returns LC_WATCH_FALSE: the '>=' comparison is not satisfied because 41 is less than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>=' comparison value. A lesser left operand does not satisfy greater-than-or-equal, so the evaluation result must represent false."
+    },
+    {
+      "id": "S12",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 41, 42) returns LC_WATCH_TRUE: the '<=' comparison is satisfied because 41 is less than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<=' comparison value. A lesser left operand satisfies less-than-or-equal, so the evaluation result must represent true."
+    },
+    {
+      "id": "S13",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 42, 42) returns LC_WATCH_TRUE: the '<=' comparison is satisfied because the operands are equal.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<=' comparison value. Equal operands satisfy less-than-or-equal, so the evaluation result must represent true."
+    },
+    {
+      "id": "S14",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, 43, 42) returns LC_WATCH_FALSE: the '<=' comparison is not satisfied because 43 is greater than 42.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<=' comparison value. A greater left operand does not satisfy less-than-or-equal, so the evaluation result must represent false."
+    },
+    {
+      "id": "S15",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, INT32_MAX, INT32_MIN) returns LC_WATCH_TRUE: the '>' comparison is satisfied because INT32_MAX is greater than INT32_MIN under signed int32 ordering.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '>' comparison value. For the supplied signed int32 inputs, INT32_MAX is mathematically greater than INT32_MIN, so the evaluation result must represent true."
+    },
+    {
+      "id": "S16",
+      "status": "confirmed",
+      "expected": "LC_SignedCompare(0, INT32_MIN, INT32_MAX) returns LC_WATCH_TRUE: the '<' comparison is satisfied because INT32_MIN is less than INT32_MAX under signed int32 ordering.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires support for the '<' comparison value. For the supplied signed int32 inputs, INT32_MIN is mathematically less than INT32_MAX, so the evaluation result must represent true."
+    },
+    {
+      "id": "S17",
+      "status": "pending",
+      "expected": "",
+      "requirement_refs": [],
+      "reason": "R19 only requires support for the six listed comparison values ('=', '!=', '>', '>=', '<', '<='). It does not specify behavior for an unsupported OperatorID, nor does it normatively define that LC_WATCH_ERROR or LC_WP_OPERID_ERR_EID must be produced. The implementation default case cannot establish expected behavior on its own; a requirement covering invalid/unsupported operators is needed."
+    },
+    {
+      "id": "S18",
+      "status": "pending",
+      "expected": "",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 defines the comparison values but does not specify that WatchIndex selects a WDT entry, that the OperatorID is reread from that entry on each call, or that table-entry mutation between calls must affect subsequent results. Those selection/state behaviors need a requirement or clarification; the implementation cannot establish them alone. The individual '=' / '>' / '!=' results would otherwise follow R19 for the stated operands."
+    }
+  ]
+}

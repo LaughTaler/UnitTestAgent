@@ -1,0 +1,191 @@
+{
+  "target": "LC_SignedCompare",
+  "source_paths": [
+    "fsw/src/lc_watch.c"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "EQ operator returns TRUE for equal signed values",
+      "setup": "Use a valid WatchIndex such as 0. Point LC_OperData.WDTPtr at a test-owned WDT entry and set WDTPtr[0].OperatorID = LC_OPER_EQ.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control only LC_OperData.WDTPtr[0].OperatorID; do not stub the comparison expression. No EVS event is expected on this path.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "EQ operator returns FALSE for unequal signed values",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_EQ.",
+      "invocation": "LC_SignedCompare(0, 41, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "NE operator returns TRUE for unequal signed values",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_NE.",
+      "invocation": "LC_SignedCompare(0, 41, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "NE operator returns FALSE for equal signed values",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_NE.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "GT operator returns TRUE when watch value is greater",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+      "invocation": "LC_SignedCompare(0, 43, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "GT operator returns FALSE at equality boundary",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "GE operator returns TRUE at equality boundary",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GE.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "GE operator returns FALSE when watch value is less",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GE.",
+      "invocation": "LC_SignedCompare(0, 41, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "LT operator returns TRUE when watch value is less",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+      "invocation": "LC_SignedCompare(0, 41, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "LT operator returns FALSE at equality boundary",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "LE operator returns TRUE at equality boundary",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LE.",
+      "invocation": "LC_SignedCompare(0, 42, 42)",
+      "observe": "Return value equals LC_WATCH_TRUE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "LE operator returns FALSE when watch value is greater",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LE.",
+      "invocation": "LC_SignedCompare(0, 43, 42)",
+      "observe": "Return value equals LC_WATCH_FALSE.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "LT operator handles signed minimum versus signed maximum",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+      "invocation": "LC_SignedCompare(0, INT32_MIN, INT32_MAX)",
+      "observe": "Return value equals LC_WATCH_TRUE, confirming signed ordering rather than unsigned ordering.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. Values are passed directly; no EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "GT operator handles signed maximum versus signed minimum",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+      "invocation": "LC_SignedCompare(0, INT32_MAX, INT32_MIN)",
+      "observe": "Return value equals LC_WATCH_TRUE, confirming signed ordering at the opposite extreme.",
+      "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. Values are passed directly; no EVS event is expected.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Invalid operator returns ERROR and reports an event",
+      "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID to a value not equal to LC_OPER_LE, LC_OPER_LT, LC_OPER_EQ, LC_OPER_NE, LC_OPER_GT, or LC_OPER_GE.",
+      "invocation": "LC_SignedCompare(0, 1, 1)",
+      "observe": "Return value equals LC_WATCH_ERROR. If the test build provides an observable CFE_EVS_SendEvent substitute, observe one LC_WP_OPERID_ERR_EID error event carrying WatchIndex and the invalid OperatorID.",
+      "dependency_control": "This path calls CFE_EVS_SendEvent. Use the existing test stub/mock for that dependency if available; otherwise only the LC_WATCH_ERROR return value is directly observable. Do not replace the function under test.",
+      "requirement_refs": [
+        "R19"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "WatchIndex selects the corresponding WDT operator state",
+      "setup": "Create a two-entry controlled WDT array, set LC_OperData.WDTPtr to it, set WDTPtr[0].OperatorID = LC_OPER_EQ, and set WDTPtr[1].OperatorID = LC_OPER_NE.",
+      "invocation": "Call LC_SignedCompare(0, 7, 7), then call LC_SignedCompare(1, 7, 7)",
+      "observe": "The first return value equals LC_WATCH_TRUE and the second return value equals LC_WATCH_FALSE, showing the selected table entry determines the operator.",
+      "dependency_control": "Keep the controlled WDT array stable between the two calls. No EVS event is expected for either call.",
+      "requirement_refs": [
+        "R19"
+      ]
+    }
+  ],
+  "notes": [
+    "LC_SignedCompare reads only LC_OperData.WDTPtr[WatchIndex].OperatorID; the watch and comparison values are supplied by value.",
+    "The numeric values of LC_OPER_* and LC_WATCH_* are not present in the supplied excerpts; tests should use the symbolic constants.",
+    "No WatchIndex bounds check is present in the supplied function body. An out-of-range WatchIndex is not treated as a supported scenario because it would index outside the controlled WDT storage and no validation behavior is supplied.",
+    "The error-path event is observable only if the unit-test build supplies an EVS stub/mock or equivalent dependency-control mechanism.",
+    "No existing LC unit-test fixture or global initialization sequence is included in the supplied excerpts; setups describe the required controlled LC_OperData and WDT entry state rather than assuming a fixture."
+  ]
+}

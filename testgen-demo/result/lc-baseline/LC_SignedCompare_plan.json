@@ -1,0 +1,672 @@
+{
+  "format_version": 1,
+  "source_files": [
+    "fsw/src/lc_watch.c",
+    "fsw/src/lc_watch.h",
+    "fsw/src/lc_custom.c",
+    "config/default_lc_fcncode_values.h",
+    "config/default_lc_interface_cfg_values.h",
+    "fsw/src/lc_app.h",
+    "fsw/inc/lc_eventids.h",
+    "fsw/src/lc_custom.h",
+    "fsw/inc/lc_perfids.h",
+    "CMakeLists.txt",
+    "docs/dox_src/CMakeLists.txt",
+    "config/default_lc_internal_cfg_values.h",
+    "config/default_lc_msgid_values.h",
+    "config/default_lc_topicid_values.h",
+    "config/eds_lc_topicid_values.h"
+  ],
+  "attempts": [
+    {
+      "analysis": {
+        "target": "LC_SignedCompare",
+        "source_paths": [
+          "fsw/src/lc_watch.c"
+        ],
+        "scenarios": [
+          {
+            "id": "S1",
+            "title": "EQ operator returns TRUE for equal signed values",
+            "setup": "Use a valid WatchIndex such as 0. Point LC_OperData.WDTPtr at a test-owned WDT entry and set WDTPtr[0].OperatorID = LC_OPER_EQ.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control only LC_OperData.WDTPtr[0].OperatorID; do not stub the comparison expression. No EVS event is expected on this path.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S2",
+            "title": "EQ operator returns FALSE for unequal signed values",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_EQ.",
+            "invocation": "LC_SignedCompare(0, 41, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S3",
+            "title": "NE operator returns TRUE for unequal signed values",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_NE.",
+            "invocation": "LC_SignedCompare(0, 41, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S4",
+            "title": "NE operator returns FALSE for equal signed values",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_NE.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S5",
+            "title": "GT operator returns TRUE when watch value is greater",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+            "invocation": "LC_SignedCompare(0, 43, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S6",
+            "title": "GT operator returns FALSE at equality boundary",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S7",
+            "title": "GE operator returns TRUE at equality boundary",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GE.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S8",
+            "title": "GE operator returns FALSE when watch value is less",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GE.",
+            "invocation": "LC_SignedCompare(0, 41, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S9",
+            "title": "LT operator returns TRUE when watch value is less",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+            "invocation": "LC_SignedCompare(0, 41, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S10",
+            "title": "LT operator returns FALSE at equality boundary",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S11",
+            "title": "LE operator returns TRUE at equality boundary",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LE.",
+            "invocation": "LC_SignedCompare(0, 42, 42)",
+            "observe": "Return value equals LC_WATCH_TRUE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S12",
+            "title": "LE operator returns FALSE when watch value is greater",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LE.",
+            "invocation": "LC_SignedCompare(0, 43, 42)",
+            "observe": "Return value equals LC_WATCH_FALSE.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. No EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S13",
+            "title": "LT operator handles signed minimum versus signed maximum",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_LT.",
+            "invocation": "LC_SignedCompare(0, INT32_MIN, INT32_MAX)",
+            "observe": "Return value equals LC_WATCH_TRUE, confirming signed ordering rather than unsigned ordering.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. Values are passed directly; no EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S14",
+            "title": "GT operator handles signed maximum versus signed minimum",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID = LC_OPER_GT.",
+            "invocation": "LC_SignedCompare(0, INT32_MAX, INT32_MIN)",
+            "observe": "Return value equals LC_WATCH_TRUE, confirming signed ordering at the opposite extreme.",
+            "dependency_control": "Control LC_OperData.WDTPtr[0].OperatorID only. Values are passed directly; no EVS event is expected.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S15",
+            "title": "Invalid operator returns ERROR and reports an event",
+            "setup": "Use valid WatchIndex 0 and set the controlled WDT entry OperatorID to a value not equal to LC_OPER_LE, LC_OPER_LT, LC_OPER_EQ, LC_OPER_NE, LC_OPER_GT, or LC_OPER_GE.",
+            "invocation": "LC_SignedCompare(0, 1, 1)",
+            "observe": "Return value equals LC_WATCH_ERROR. If the test build provides an observable CFE_EVS_SendEvent substitute, observe one LC_WP_OPERID_ERR_EID error event carrying WatchIndex and the invalid OperatorID.",
+            "dependency_control": "This path calls CFE_EVS_SendEvent. Use the existing test stub/mock for that dependency if available; otherwise only the LC_WATCH_ERROR return value is directly observable. Do not replace the function under test.",
+            "requirement_refs": [
+              "R19"
+            ]
+          },
+          {
+            "id": "S16",
+            "title": "WatchIndex selects the corresponding WDT operator state",
+            "setup": "Create a two-entry controlled WDT array, set LC_OperData.WDTPtr to it, set WDTPtr[0].OperatorID = LC_OPER_EQ, and set WDTPtr[1].OperatorID = LC_OPER_NE.",
+            "invocation": "Call LC_SignedCompare(0, 7, 7), then call LC_SignedCompare(1, 7, 7)",
+            "observe": "The first return value equals LC_WATCH_TRUE and the second return value equals LC_WATCH_FALSE, showing the selected table entry determines the operator.",
+            "dependency_control": "Keep the controlled WDT array stable between the two calls. No EVS event is expected for either call.",
+            "requirement_refs": [
+              "R19"
+            ]
+          }
+        ],
+        "notes": [
+          "LC_SignedCompare reads only LC_OperData.WDTPtr[WatchIndex].OperatorID; the watch and comparison values are supplied by value.",
+          "The numeric values of LC_OPER_* and LC_WATCH_* are not present in the supplied excerpts; tests should use the symbolic constants.",
+          "No WatchIndex bounds check is present in the supplied function body. An out-of-range WatchIndex is not treated as a supported scenario because it would index outside the controlled WDT storage and no validation behavior is supplied.",
+          "The error-path event is observable only if the unit-test build supplies an EVS stub/mock or equivalent dependency-control mechanism.",
+          "No existing LC unit-test fixture or global initialization sequence is included in the supplied excerpts; setups describe the required controlled LC_OperData and WDT entry state rather than assuming a fixture."
+        ]
+      },
+      "oracle": {
+        "expectations": [
+          {
+            "id": "S1",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(a) requires the equality operator '='; 42 equals 42, so the signed comparison must report true."
+          },
+          {
+            "id": "S2",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(a) requires the equality operator '='; 41 is not equal to 42, so the signed comparison must report false."
+          },
+          {
+            "id": "S3",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(b) requires the inequality operator '!='; 41 is not equal to 42, so the comparison must report true."
+          },
+          {
+            "id": "S4",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(b) requires the inequality operator '!='; 42 equals 42, so the inequality comparison must report false."
+          },
+          {
+            "id": "S5",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(c) requires the greater-than operator '>'; 43 is greater than 42, so the comparison must report true."
+          },
+          {
+            "id": "S6",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(c) requires the greater-than operator '>'; equality is not greater than, so the comparison must report false."
+          },
+          {
+            "id": "S7",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(d) requires the greater-than-or-equal operator '>='; 42 is equal to 42, so the comparison must report true."
+          },
+          {
+            "id": "S8",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(d) requires the greater-than-or-equal operator '>='; 41 is not greater than or equal to 42, so the comparison must report false."
+          },
+          {
+            "id": "S9",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(e) requires the less-than operator '<'; 41 is less than 42, so the comparison must report true."
+          },
+          {
+            "id": "S10",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(e) requires the less-than operator '<'; equality is not less than, so the comparison must report false."
+          },
+          {
+            "id": "S11",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(f) requires the less-than-or-equal operator '<='; 42 is equal to 42, so the comparison must report true."
+          },
+          {
+            "id": "S12",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_FALSE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(f) requires the less-than-or-equal operator '<='; 43 is not less than or equal to 42, so the comparison must report false."
+          },
+          {
+            "id": "S13",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(e) requires the less-than operator '<'; for the signed int32 inputs, INT32_MIN is less than INT32_MAX, so the comparison must report true."
+          },
+          {
+            "id": "S14",
+            "status": "confirmed",
+            "expected": "Return value equals LC_WATCH_TRUE.",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19(c) requires the greater-than operator '>'; for the signed int32 inputs, INT32_MAX is greater than INT32_MIN, so the comparison must report true."
+          },
+          {
+            "id": "S15",
+            "status": "pending",
+            "expected": "",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19 only enumerates the six supported comparison operators. It does not specify behavior for an unsupported operator, a return value such as LC_WATCH_ERROR, or an LC_WP_OPERID_ERR_EID event. The implementation shows such an error path, but it cannot establish the normative expected behavior."
+          },
+          {
+            "id": "S16",
+            "status": "pending",
+            "expected": "",
+            "requirement_refs": [
+              "R19"
+            ],
+            "reason": "R19 requires the six comparison operators to be supported, but it does not specify that WatchIndex selects a WDT entry or that per-entry OperatorID state determines the operator. The implementation's WDT indexing cannot establish the expected behavior on its own."
+          }
+        ]
+      },
+      "draft": {
+        "headers": [
+          {
+            "name": "lc_app.h",
+            "extern_c": true
+          },
+          {
+            "name": "lc_watch.h",
+            "extern_c": true
+          }
+        ],
+        "cases": [
+          {
+            "id": "S1",
+            "suite": "LcSignedCompare",
+            "name": "EqEqualTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_EQ;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S2",
+            "suite": "LcSignedCompare",
+            "name": "EqUnequalFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_EQ;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 41, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S3",
+            "suite": "LcSignedCompare",
+            "name": "NeUnequalTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_NE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 41, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S4",
+            "suite": "LcSignedCompare",
+            "name": "NeEqualFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_NE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S5",
+            "suite": "LcSignedCompare",
+            "name": "GtGreaterTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_GT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 43, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S6",
+            "suite": "LcSignedCompare",
+            "name": "GtEqualFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_GT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S7",
+            "suite": "LcSignedCompare",
+            "name": "GeEqualTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_GE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S8",
+            "suite": "LcSignedCompare",
+            "name": "GeLessFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_GE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 41, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S9",
+            "suite": "LcSignedCompare",
+            "name": "LtLessTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_LT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 41, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S10",
+            "suite": "LcSignedCompare",
+            "name": "LtEqualFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_LT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S11",
+            "suite": "LcSignedCompare",
+            "name": "LeEqualTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_LE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 42, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S12",
+            "suite": "LcSignedCompare",
+            "name": "LeGreaterFalse",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_LE;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 43, 42);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_FALSE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S13",
+            "suite": "LcSignedCompare",
+            "name": "LtExtremesTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_LT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, (-2147483647 - 1), 2147483647);"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          },
+          {
+            "id": "S14",
+            "suite": "LcSignedCompare",
+            "name": "GtExtremesTrue",
+            "setup": [
+              "LC_WDTEntry_t wdt_entry = {};",
+              "wdt_entry.OperatorID = LC_OPER_GT;",
+              "LC_OperData.WDTPtr = &wdt_entry;"
+            ],
+            "exercise": [
+              "const uint8 actual = LC_SignedCompare(0U, 2147483647, (-2147483647 - 1));"
+            ],
+            "assertions": [
+              {
+                "kind": "equal",
+                "expected": "LC_WATCH_TRUE",
+                "actual": "actual"
+              }
+            ]
+          }
+        ],
+        "blocked": []
+      },
+      "review": {
+        "status": "pass",
+        "revise_stage": "",
+        "issues": [],
+        "notes": [
+          "No blocking issues found in the rendered test code.",
+          "All six R19 comparison operators are exercised with both true and false outcomes, plus signed-extreme ordering checks for LT/GT.",
+          "Each test controls only LC_OperData.WDTPtr[0].OperatorID and invokes the real LC_SignedCompare; assertions directly check the returned LC_WATCH_* value.",
+          "The included headers are justified: lc_app.h supplies the production declarations such as LC_OperData, and lc_watch.h supplies LC_SignedCompare and watch constants.",
+          "The invalid OperatorID/default path that emits LC_WP_OPERID_ERR_EID and returns LC_WATCH_ERROR is not covered, but R19 only requires the six valid comparison operators; treat as non-blocking coverage observation.",
+          "Tests leave LC_OperData.WDTPtr pointing at a stack object after each case; this is harmless because every case sets it before use, though fixture teardown/reset would be cleaner.",
+          "Compilation and linkage were not performed; the test target must provide the production implementation/linkage for LC_OperData."
+        ]
+      }
+    }
+  ]
+}

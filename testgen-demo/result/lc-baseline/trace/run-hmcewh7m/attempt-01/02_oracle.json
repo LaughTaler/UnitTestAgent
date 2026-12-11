@@ -1,0 +1,148 @@
+{
+  "expectations": [
+    {
+      "id": "S1",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(a) requires the equality operator '='; 42 equals 42, so the signed comparison must report true."
+    },
+    {
+      "id": "S2",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(a) requires the equality operator '='; 41 is not equal to 42, so the signed comparison must report false."
+    },
+    {
+      "id": "S3",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(b) requires the inequality operator '!='; 41 is not equal to 42, so the comparison must report true."
+    },
+    {
+      "id": "S4",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(b) requires the inequality operator '!='; 42 equals 42, so the inequality comparison must report false."
+    },
+    {
+      "id": "S5",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(c) requires the greater-than operator '>'; 43 is greater than 42, so the comparison must report true."
+    },
+    {
+      "id": "S6",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(c) requires the greater-than operator '>'; equality is not greater than, so the comparison must report false."
+    },
+    {
+      "id": "S7",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(d) requires the greater-than-or-equal operator '>='; 42 is equal to 42, so the comparison must report true."
+    },
+    {
+      "id": "S8",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(d) requires the greater-than-or-equal operator '>='; 41 is not greater than or equal to 42, so the comparison must report false."
+    },
+    {
+      "id": "S9",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(e) requires the less-than operator '<'; 41 is less than 42, so the comparison must report true."
+    },
+    {
+      "id": "S10",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(e) requires the less-than operator '<'; equality is not less than, so the comparison must report false."
+    },
+    {
+      "id": "S11",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(f) requires the less-than-or-equal operator '<='; 42 is equal to 42, so the comparison must report true."
+    },
+    {
+      "id": "S12",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_FALSE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(f) requires the less-than-or-equal operator '<='; 43 is not less than or equal to 42, so the comparison must report false."
+    },
+    {
+      "id": "S13",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(e) requires the less-than operator '<'; for the signed int32 inputs, INT32_MIN is less than INT32_MAX, so the comparison must report true."
+    },
+    {
+      "id": "S14",
+      "status": "confirmed",
+      "expected": "Return value equals LC_WATCH_TRUE.",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19(c) requires the greater-than operator '>'; for the signed int32 inputs, INT32_MAX is greater than INT32_MIN, so the comparison must report true."
+    },
+    {
+      "id": "S15",
+      "status": "pending",
+      "expected": "",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 only enumerates the six supported comparison operators. It does not specify behavior for an unsupported operator, a return value such as LC_WATCH_ERROR, or an LC_WP_OPERID_ERR_EID event. The implementation shows such an error path, but it cannot establish the normative expected behavior."
+    },
+    {
+      "id": "S16",
+      "status": "pending",
+      "expected": "",
+      "requirement_refs": [
+        "R19"
+      ],
+      "reason": "R19 requires the six comparison operators to be supported, but it does not specify that WatchIndex selects a WDT entry or that per-entry OperatorID state determines the operator. The implementation's WDT indexing cannot establish the expected behavior on its own."
+    }
+  ]
+}
