@@ -69,7 +69,7 @@ python -m testgen generate `
 `config/models.toml` 的 `[roles.analysis]`、`[roles.oracle]`、`[roles.generate]`、`[roles.review]` 分别配置 `prompt_file` 和 `key_var`。每个角色可选填 `model`、`max_tokens` 和 `timeout_seconds`，未填写的参数继承 `[service]`。例如，要仅为生成角色调整输出长度和超时，可以把以下两行加到现有的 `[roles.generate]` 小节：
 
 ```toml
-max_tokens = 10000
+max_tokens = 100000
 timeout_seconds = 240
 ```
 
